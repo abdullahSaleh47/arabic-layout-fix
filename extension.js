@@ -51,18 +51,29 @@ export default class LayoutFixExtension extends Extension {
         Main.wm.addKeybinding('fix-selected-layout', this._settings,
             Meta.KeyBindingFlags.IGNORE_AUTOREPEAT, Shell.ActionMode.NORMAL,
             () => this._fix().catch(e => console.error(`layout-fix: ${e}`)));
+
+        this._showHint();
     }
 
     disable() {
         Main.wm.removeKeybinding('fix-selected-layout');
         // Whatever _fix() was waiting for never comes, so it stops there.
         this._timers.forEach(id => GLib.source_remove(id));
-        this._timers.clear();
+        this._timers = null;
         this._stopWatching();
         this._keyboard = null;
         this._selection = null;
         this._clipboard = null;
         this._settings = null;
+    }
+
+    // There is no default shortcut, so say once where to set it.
+    _showHint() {
+        if (this._settings.get_boolean('hint-shown') ||
+            this._settings.get_strv('fix-selected-layout').length > 0)
+            return;
+        this._settings.set_boolean('hint-shown', true);
+        Main.notify(this.metadata.name, 'Choose a shortcut in the extension settings to use it.');
     }
 
     async _fix() {

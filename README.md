@@ -1,6 +1,6 @@
 # Arabic Layout Fix
 
-Typed a whole sentence with the wrong keyboard layout? Select it and press <kbd>Super</kbd>+<kbd>Z</kbd>. This GNOME Shell extension retypes it in Arabic or English, right where it is.
+Typed a whole sentence with the wrong keyboard layout? Select it and press your shortcut. This GNOME Shell extension retypes it in Arabic or English, right where it is.
 
 | You typed | You get |
 | --- | --- |
@@ -14,7 +14,7 @@ Typed a whole sentence with the wrong keyboard layout? Select it and press <kbd>
 - Puts back what was on the clipboard
 - Understands text typed with Caps Lock on
 
-![Settings window](docs/settings.png)
+![Before and after](docs/screenshot.png)
 
 ## Requirements
 
@@ -35,7 +35,9 @@ Log out and back in, then enable it:
 gnome-extensions enable layout-fix@abdullahSaleh47.github.io
 ```
 
-To change the shortcut:
+### Choose a shortcut
+
+There is no default shortcut. Open the settings and choose one, or press **Use** next to *Use Super+Z*:
 
 ```bash
 gnome-extensions prefs layout-fix@abdullahSaleh47.github.io

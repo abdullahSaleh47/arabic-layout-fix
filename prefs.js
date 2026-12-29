@@ -7,6 +7,7 @@ import Gtk from 'gi://Gtk';
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 const KEY = 'fix-selected-layout';
+const SUGGESTED = '<Super>z';
 
 export default class LayoutFixPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
@@ -28,7 +29,18 @@ export default class LayoutFixPreferences extends ExtensionPreferences {
         row.activatable_widget = change;
         group.add(row);
 
-        const update = () => (label.accelerator = settings.get_strv(KEY)[0] ?? '');
+        const suggestion = new Adw.ActionRow({title: 'Use Super+Z'});
+        const use = new Gtk.Button({label: 'Use', valign: Gtk.Align.CENTER});
+        use.connect('clicked', () => settings.set_strv(KEY, [SUGGESTED]));
+        suggestion.add_suffix(use);
+        suggestion.activatable_widget = use;
+        group.add(suggestion);
+
+        const update = () => {
+            const [accel = ''] = settings.get_strv(KEY);
+            label.accelerator = accel;
+            use.sensitive = accel !== SUGGESTED;
+        };
         const updateId = settings.connect(`changed::${KEY}`, update);
         window.connect('close-request', () => {
             settings.disconnect(updateId);

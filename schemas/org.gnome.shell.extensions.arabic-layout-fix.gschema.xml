@@ -2,12 +2,16 @@
 <schemalist>
   <schema id="org.gnome.shell.extensions.arabic-layout-fix" path="/org/gnome/shell/extensions/arabic-layout-fix/">
     <key name="fix-selected-layout" type="as">
-      <default>['&lt;Super&gt;z']</default>
+      <default>[]</default>
       <summary>Shortcut that fixes the selected text</summary>
     </key>
     <key name="switch-layout" type="b">
       <default>true</default>
       <summary>Switch the keyboard to the layout of the fixed text</summary>
+    </key>
+    <key name="hint-shown" type="b">
+      <default>false</default>
+      <summary>Internal: the user was told where to set the shortcut</summary>
     </key>
   </schema>
 </schemalist>
