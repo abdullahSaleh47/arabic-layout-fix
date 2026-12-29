@@ -1,0 +1,11 @@
+{
+  "uuid": "layout-fix@abdullahSaleh47.github.io",
+  "name": "Arabic Layout Fix",
+  "description": "Fixes text typed with the wrong keyboard layout, Arabic or English. Select the text and press Super+Z: it is replaced in place, and the keyboard switches to the right layout.\n\nThis extension reads and writes the clipboard, and sends the copy and paste shortcuts to the focused window. What was on the clipboard is put back afterwards. Nothing is saved or shared over the network.",
+  "shell-version": [
+    "50"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.arabic-layout-fix",
+  "version-name": "1.0",
+  "url": "https://github.com/abdullahSaleh47/arabic-layout-fix"
+}
